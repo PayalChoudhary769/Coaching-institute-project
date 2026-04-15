@@ -1,0 +1,455 @@
+/* --- 1. PREMIUM COLOR PALETTE & FONTS --- */
+:root {
+    --bg-color-1: #FDFBF7; 
+    --bg-color-2: #F0E6D2; 
+    --bg-color-3: #EAE0D5; 
+    --text-main: #2C2621;  
+    --text-muted: #7A6F66;
+    --accent-color: #C69C6D; 
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* --- 2. BASE STYLES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+.My{
+    font-size:25px;
+    font-family:cursive;
+   text-align: center;
+}
+/* Shared Section Headers */
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-subtitle { color: var(--accent-color); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.section-title { font-family: var(--font-heading); font-size: 2.8rem; color: var(--text-main); line-height: 1.2; }
+
+/* --- 3. NAVIGATION BAR --- */
+.navbar { position: absolute; top: 0; left: 0; width: 100%; padding: 25px 0; z-index: 100; animation: fadeInDown 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+
+.logo-wrapper { position: relative; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; }
+.logo-ring { position: absolute; width: 100%; height: 100%; border: 2px solid transparent; border-top: 2px solid var(--accent-color); border-right: 2px solid var(--accent-color); border-radius: 50%; animation: spin 4s linear infinite; }
+.logo-text { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+
+.nav-links { display: flex; gap: 35px; align-items: center; list-style: none; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-main); text-decoration: none; position: relative; padding-bottom: 5px; }
+.nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-color); transition: width 0.3s ease; }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta { border: 1px solid var(--accent-color); padding: 10px 24px !important; border-radius: 4px; color: var(--accent-color) !important; transition: all 0.3s ease; }
+.nav-cta::after { display: none; }
+.nav-cta:hover { background-color: var(--accent-color); color: #fff !important; }
+
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; z-index: 101; }
+.hamburger .bar { width: 30px; height: 3px; background-color: var(--text-main); transition: all 0.3s ease; }
+
+/* --- 4. HERO BACKGROUND --- */
+.hero { height: auto; min-height: 100vh; padding-top: 120px; padding-bottom: 60px; position: relative; display: flex; align-items: center; background: linear-gradient(-45deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-3), var(--bg-color-1)); background-size: 400% 400%; animation: gradientBG 15s ease infinite; overflow: hidden; }
+.hero-container { position: relative; z-index: 1; width: 100%; }
+.hero-content { max-width: 800px; }
+
+.welcome-text { font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-bottom: 1rem; }
+.institute-name { font-family: var(--font-heading); font-size: 5.5rem; font-weight: 600; line-height: 1.3 !important; color: var(--text-main); margin-bottom: 1.5rem; }
+.institute-name span { display: block; }
+.institute-name span:first-child { font-style: italic; color: var(--accent-color); }
+.hero-subtitle { font-size: 1.1rem; font-weight: 400; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 550px; line-height: 1.8; }
+
+.cta-wrapper { display: flex; gap: 20px; }
+.btn { font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 36px; border-radius: 4px; text-decoration: none; font-weight: 600; transition: all 0.4s ease; border: none; cursor: pointer;}
+.btn-primary { background-color: var(--accent-color); color: #fff; border: 1px solid var(--accent-color); }
+.btn-primary:hover { background-color: transparent; color: var(--accent-color); }
+.btn-secondary { background-color: transparent; color: var(--text-main); border: 1px solid var(--text-muted); }
+.btn-secondary:hover { border-color: var(--text-main); background-color: var(--text-main); color: var(--bg-color-1); }
+
+/* --- 5. COURSES SECTION --- */
+.courses-section { padding: 100px 0; background-color: var(--bg-color-1); }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.course-card { background-color: #ffffff; padding: 40px 30px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: all 0.4s ease; border-bottom: 3px solid transparent; }
+.course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-bottom: 3px solid var(--accent-color); }
+.card-icon { font-size: 2.5rem; margin-bottom: 20px; }
+.course-card h3 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-main); margin-bottom: 15px; }
+.course-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
+
+button.card-link { background: none; border: none; cursor: pointer; font-family: var(--font-body); outline: none; color: var(--text-main); font-weight: 600; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s ease; }
+button.card-link:hover { color: var(--accent-color); }
+button.card-link span { transition: transform 0.3s ease; }
+button.card-link:hover span { transform: translateX(5px); }
+
+/* --- 6. SCHEDULE & TIMINGS SECTION --- */
+.timings-section { padding: 100px 0; background-color: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); }
+.schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+.schedule-card { background-color: var(--bg-color-1); padding: 40px; border-radius: 12px; text-align: center; border: 1px solid rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.schedule-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.06); }
+.schedule-icon { font-size: 2.5rem; margin-bottom: 15px; }
+.schedule-card h3 { font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-main); margin-bottom: 15px; }
+.schedule-days { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 5px; }
+.schedule-hours { font-family: var(--font-heading); font-size: 2rem; color: var(--accent-color); font-weight: 700; margin-bottom: 20px; line-height: 1; }
+.schedule-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+.highlight-card { background-color: var(--bg-color-2); border-color: var(--accent-color); position: relative; }
+.highlight-card::before { content: 'INTENSIVE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background-color: var(--accent-color); color: #fff; font-size: 0.7rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px; }
+
+/* --- 7. MENTOR SECTION --- */
+.educator-section { padding: 100px 0; background-color: var(--bg-color-1); }
+.educator-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+.mentor-cards-wrapper { display: flex; flex-direction: column; gap: 30px; }
+.mentor-card { background-color: #ffffff; border-radius: 12px; padding: 30px; display: flex; align-items: center; gap: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-left: 4px solid transparent; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); position: relative; overflow: hidden; }
+.mentor-card:hover { transform: translateX(10px) translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-left: 4px solid var(--accent-color); background-color: var(--bg-color-2); }
+.mentor-avatar { width: 80px; height: 80px; min-width: 80px; background-color: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 2px dashed var(--accent-color); }
+.mentor-avatar .photo-icon { font-size: 2.5rem; }
+.mentor-info { flex-grow: 1; }
+.mentor-name { font-family: var(--font-heading); color: var(--text-main); font-size: 1.4rem; margin-bottom: 5px; }
+.mentor-role { color: var(--accent-color); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.mentor-line { width: 40px; height: 2px; background-color: var(--text-muted); margin: 15px 0; opacity: 0.3; }
+.mentor-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+.educator-content .section-title { text-align: left; margin-bottom: 20px; }
+.educator-text { margin-bottom: 20px; color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; }
+.educator-highlights { list-style: none; margin-top: 30px; }
+.educator-highlights li { margin-bottom: 15px; color: var(--text-main); font-size: 0.95rem; line-height: 1.6; }
+.educator-highlights strong { color: var(--accent-color); font-weight: 600; }
+
+/* --- 8. ABOUT SECTION --- */
+.about-section { padding: 120px 0; background-color: #ffffff; border-top: 1px solid rgba(0,0,0,0.05); }
+.about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+.about-content .section-title { text-align: left; margin-bottom: 25px; }
+.about-text { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 20px; }
+
+.about-stats { display: flex; gap: 40px; margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 30px; }
+.stat-number { font-family: var(--font-heading); font-size: 2.5rem; color: var(--accent-color); line-height: 1; margin-bottom: 5px; }
+.stat-label { color: var(--text-main); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+.about-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.feature-card { background-color: var(--bg-color-1); padding: 35px 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: all 0.4s ease; border-top: 3px solid transparent; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.06); border-top: 3px solid var(--accent-color); }
+.feature-card .feature-icon { font-size: 2.5rem; margin-bottom: 15px; }
+.feature-card h4 { font-family: var(--font-heading); color: var(--text-main); font-size: 1.15rem; margin-bottom: 10px; }
+.feature-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+/* --- 9. CONTACT SECTION --- */
+.contact-section { padding: 100px 0; background-color: var(--bg-color-3); }
+.contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-info .section-title { text-align: left; margin-bottom: 20px; }
+.contact-desc { color: var(--text-main); margin-bottom: 30px; font-size: 1.05rem; }
+.info-list { list-style: none; }
+.info-list li { margin-bottom: 15px; font-size: 1.05rem; color: var(--text-main); }
+
+.contact-form-wrapper { background: #ffffff; padding: 40px; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+/* IMPORTANT FIX: Adding textarea to the styling so the message box looks identical to input boxes */
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; outline: none; transition: border-color 0.3s ease; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-color); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-btn { width: 100%; margin-top: 10px; cursor: pointer; }
+
+/* --- 10. PROFESSIONAL FOOTER --- */
+.footer { background-color: var(--text-main); color: #ffffff; padding: 60px 0 0 0; }
+.footer-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer-col .footer-logo { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; color: var(--accent-color); margin-bottom: 15px; }
+.footer-col .footer-text { color: #cccccc; font-size: 0.95rem; line-height: 1.7; }
+.footer-col h4 { font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 20px; color: #ffffff; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; display: inline-block; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; color: #cccccc; font-size: 0.95rem; }
+.footer-col ul li a { color: #cccccc; text-decoration: none; transition: color 0.3s ease; }
+.footer-col ul li a:hover { color: var(--accent-color); padding-left: 5px; }
+.footer-bottom { text-align: center; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; color: #999999; }
+
+/* --- 11. MODALS & POP-UPS --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(44, 38, 33, 0.8); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); backdrop-filter: blur(5px); }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-content { background-color: var(--bg-color-1); width: 90%; max-width: 600px; padding: 40px; border-radius: 8px; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.15); transform: translateY(30px); transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); max-height: 90vh; overflow-y: auto; }
+.modal-overlay.active .modal-content { transform: translateY(0); }
+.close-modal { position: absolute; top: 20px; right: 25px; font-size: 2rem; color: var(--text-muted); cursor: pointer; transition: color 0.3s ease; line-height: 1; }
+.close-modal:hover { color: var(--accent-color); }
+.modal-title { font-family: var(--font-heading); font-size: 1.8rem; color: var(--text-main); margin-bottom: 20px; border-bottom: 1px solid var(--bg-color-3); padding-bottom: 15px; }
+.modal-body h4 { font-size: 1.1rem; color: var(--accent-color); margin: 20px 0 10px 0; font-weight: 600; }
+.modal-body p { color: var(--text-main); font-size: 0.95rem; line-height: 1.7; }
+.modal-list { margin-left: 20px; margin-top: 10px; }
+.modal-list li { font-size: 0.95rem; color: var(--text-main); margin-bottom: 10px; }
+
+/* --- 12. ANIMATIONS --- */
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes fadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes revealText { 0% { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%); transform: translateY(30px); opacity: 0;} 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); transform: translateY(0); opacity: 1;} }
+
+.fade-in-up { animation: fadeUp 1s ease forwards; opacity: 0; }
+.fade-in-up-delay { animation: fadeUp 1s ease forwards; animation-delay: 0.3s; opacity: 0; }
+.fade-in-up-delay-2 { animation: fadeUp 1s ease forwards; animation-delay: 0.6s; opacity: 0; }
+.fade-in-up-delay-3 { animation: fadeUp 1s ease forwards; animation-delay: 0.9s; opacity: 0; }
+
+.reveal-text span { opacity: 0; display: block; animation: revealText 1.4s ease forwards; padding-bottom: 15px; margin-bottom: -15px; }
+.reveal-text span:nth-child(1) { animation-delay: 0.4s; }
+.reveal-text span:nth-child(2) { animation-delay: 0.6s; }
+
+/* --- 13. RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+    .container { padding: 0 4%; }
+    .institute-name { font-size: 4.5rem; }
+    .section-title { font-size: 2.4rem; }
+    .contact-container, .educator-container, .about-container { gap: 40px; }
+    
+    .hamburger { display: flex; }
+    .nav-links { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background-color: var(--bg-color-1); flex-direction: column; justify-content: center; transition: right 0.4s ease; display: flex; }
+    .nav-links.active { right: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}
+
+@media (max-width: 768px) {
+    .institute-name { font-size: 3.5rem; }
+    .hero-subtitle { font-size: 1rem; }
+    .courses-section, .timings-section, .educator-section, .about-section, .contact-section { padding: 80px 0; }
+    .educator-container, .about-container, .contact-container { grid-template-columns: 1fr; }
+    .educator-content .section-title, .about-content .section-title, .contact-info .section-title { text-align: center; }
+    .educator-content .section-subtitle, .about-content .section-subtitle, .contact-info .section-subtitle { text-align: center; }
+    .about-stats { justify-content: center; text-align: center; }
+    .cta-wrapper { flex-direction: column; gap: 15px; }
+    .btn { text-align: center; width: 100%; }
+    .modal-content { padding: 30px 20px; width: 95%; }
+    .modal-title { font-size: 1.5rem; }
+    .footer-container { text-align: center; }
+    .footer-col h4 { margin-top: 20px; }
+}
+
+@media (max-width: 480px) {
+    .institute-name { font-size: 2.5rem !important; }
+    .welcome-text { font-size: 0.8rem; }
+    .section-title { font-size: 2rem; }
+    .courses-section, .timings-section, .educator-section, .about-section, .contact-section { padding: 60px 0; }
+    .course-grid, .schedule-grid, .about-features-grid, .features-grid { grid-template-columns: 1fr; }
+    .contact-form-wrapper { padding: 25px 15px; }
+    .mentor-card { flex-direction: column; text-align: center; padding: 20px; }
+    .mentor-card .mentor-line { margin: 15px auto; }
+    .mentor-avatar { margin-bottom: 10px; }
+    .hero { padding-top: 130px; }
+    .logo-wrapper { width: 45px; height: 45px; }
+    .logo-text { font-size: 1rem; }
+}
+
+/* --- /* =========================================================
+   --- 12. COMPREHENSIVE RESPONSIVE DESIGN (Media Queries) ---
+   ========================================================= */
+
+/* --- BREAKPOINT 1: Large Tablets & Small Laptops (e.g., iPad Pro) --- */
+@media (max-width: 1024px) {
+    .container { padding: 0 4%; }
+    .institute-name { font-size: 4.5rem; }
+    .section-title { font-size: 2.4rem; }
+    
+    /* Shrink gaps on medium screens */
+    .contact-container, .educator-container, .about-container { gap: 40px; }
+    
+    /* Activate Mobile Hamburger Menu early for tablets */
+    .hamburger { display: flex; }
+    .nav-links { 
+        position: fixed; top: 0; right: -100%; 
+        width: 100%; height: 100vh; 
+        background-color: var(--bg-color-1); 
+        flex-direction: column; justify-content: center; 
+        transition: right 0.4s ease; display: flex; 
+    }
+    .nav-links.active { right: 0; }
+    
+    /* Hamburger 'X' Animation */
+    .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}
+
+/* --- BREAKPOINT 2: Standard Tablets & Large Phones (e.g., iPad, Landscape Phones) --- */
+@media (max-width: 768px) {
+    .institute-name { font-size: 3.5rem; }
+    .hero-subtitle { font-size: 1rem; }
+    
+    /* Reduce massive spacing for smaller screens */
+    .courses-section, .timings-section, .educator-section, .about-section, .contact-section { 
+        padding: 80px 0; 
+    }
+
+    /* Stack all two-column layouts into single columns */
+    .educator-container, .about-container, .contact-container { 
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Center the text since it's no longer side-by-side */
+    .educator-content .section-title, .about-content .section-title, .contact-info .section-title { 
+        text-align: center; 
+    }
+    .educator-content .section-subtitle, .about-content .section-subtitle, .contact-info .section-subtitle {
+        text-align: center;
+    }
+
+    /* Center images and stats */
+    .about-stats { justify-content: center; text-align: center; }
+    .photo-frame { margin: 0 auto; }
+
+    /* Make buttons full width on mobile */
+    .cta-wrapper { flex-direction: column; gap: 15px; }
+    .btn { text-align: center; width: 100%; }
+
+    /* Adjust Modals so they don't hit the screen edges */
+    .modal-content { padding: 30px 20px; width: 95%; }
+    .modal-title { font-size: 1.5rem; }
+    
+    /* Footer stacking */
+    .footer-container { text-align: center; }
+    .footer-col h4 { margin-top: 20px; }
+}
+
+/* --- BREAKPOINT 3: Small Phones (e.g., iPhone SE, older Androids) --- */
+@media (max-width: 480px) {
+    .institute-name { font-size: 2.8rem; }
+    .welcome-text { font-size: 0.8rem; }
+    .section-title { font-size: 2rem; }
+    
+    /* Further reduce padding to save screen space */
+    .courses-section, .timings-section, .educator-section, .about-section, .contact-section { 
+        padding: 60px 0; 
+    }
+
+    /* Force grids to strictly 1 column */
+    .course-grid, .schedule-grid, .about-features-grid, .features-grid { 
+        grid-template-columns: 1fr; 
+    }
+
+    /* Shrink the contact form padding so inputs fit */
+    .contact-form-wrapper { padding: 25px 15px; }
+    
+    /* Stack the Mentor Cards vertically instead of side-by-side inside the card */
+    .mentor-card { 
+        flex-direction: column; 
+        text-align: center; 
+        padding: 20px; 
+    }
+    .mentor-card .mentor-line { margin: 15px auto; }
+    .mentor-avatar { margin-bottom: 10px; }
+}
+
+/* =========================================================
+   --- 13. HERO OVERLAP & ANIMATION BUG FIXES ---
+   ========================================================= */
+
+/* 1. Change from fixed 100vh to min-height so content can expand safely */
+.hero {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 120px; /* Safe zone to protect text from the top logo */
+    padding-bottom: 60px;
+}
+
+/* 2. Give the text animation room so it doesn't chop off the 'y' in Choudhary */
+.institute-name {
+    line-height: 1.3 !important; 
+}
+
+.reveal-text span {
+    padding-bottom: 15px;
+    margin-bottom: -15px;
+}
+
+/* 3. Extra protection strictly for small phones */
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 130px; /* Pushes the text further down away from the top menu */
+    }
+    
+    .institute-name {
+        font-size: 2.5rem !important; /* Scales text down slightly so it doesn't break lines awkwardly */
+    }
+    
+    /* Ensure the logo ring itself scales down nicely so it doesn't intrude */
+    .logo-wrapper {
+        width: 45px;
+        height: 45px;
+    }
+    .logo-text {
+        font-size: 1rem;
+    }
+}
+/* =========================================================
+   --- 14. DEDICATED LOCATION PAGE STYLES ---
+   ========================================================= */
+
+.location-page-wrapper {
+    padding: 150px 0 100px 0; /* Extra top padding to clear the fixed navbar */
+    background-color: var(--bg-color-1);
+    min-height: 100vh;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Map takes up slightly more space */
+    gap: 40px;
+    align-items: stretch;
+}
+
+.location-details-box {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--accent-color);
+}
+
+.loc-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.location-details-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.loc-address {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.loc-landmark {
+    background-color: var(--bg-color-2);
+    padding: 15px;
+    border-radius: 6px;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.loc-contact-details p {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* The Map Box */
+.map-container {
+    width: 100%;
+    min-height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+    border: 4px solid #ffffff;
+}
+
+/* Mobile Responsiveness for Location Page */
+@media (max-width: 768px) {
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+    .map-container {
+        height: 350px;
+    }
+}
